@@ -72,7 +72,6 @@ While this tool offers excellent accuracy for general astronomy and planning, ke
 
 ## 📄 License & Credits
 
-* **Project License**: [MIT License](LICENSE) (Open for anyone to use and modify).
 * **Astronomical Calculations**: Core celestial elements are derived from [SunCalc v1.x](https://github.com/mourner/suncalc) (Copyright (c) 2014, Vladimir Agafonkin, BSD-2-Clause License), which is based on Jean Meeus' *Astronomical Algorithms*. This project extends those core elements with larger perturbation terms, optical corrections, and sun-based geometric phases for enhanced precision.
 * **Map & Timezones**: Interactive mapping provided by Leaflet and dark tiles by Esri. Coordinate-to-timezone resolution provided by `tz-lookup`.
 * **Charts**: Graphing elements are powered by Chart.js.
