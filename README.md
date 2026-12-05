@@ -1,24 +1,26 @@
 # 🌙 Moon Position Calculator
 
-A lightweight, web-based astronomical calculator that determines the position, phase, and rise/set times of the moon for a specific date, time, and location. Built completely with HTML, CSS, and vanilla JavaScript—no external dependencies or build processes required.
+A lightweight, installable web-based astronomical calculator (PWA) that determines the live position, phase, illumination, distance, and rise/set times of the moon for any date, time, and location. The core astronomical engine is built with HTML, CSS, and vanilla JavaScript—requiring zero build processes, while optional map and chart libraries are lazy-loaded on demand.
 
 Try here:
 🌙 [Moon Position Calculator](https://yonigr94.github.io/moon_loc_calc/)
 
 ## ✨ Features
 
-* **Interactive Map & Custom Locations**: Choose from a predefined list of major cities, or toggle the interactive world map (powered by Leaflet) to pick any exact coordinate. The map and its assets are lazy-loaded only when requested to save bandwidth.
-* **Automatic Timezones**: Dynamically calculates the correct timezone for any custom location selected on the map using local offline lookup (`tz-lookup`).
-* **Elevation Support**: Input your elevation above sea level to adjust the visible horizon, calculating highly precise moonrise and moonset times for mountainous or elevated observer locations.
-* **Daily Charts & Sky Map**: Generate dynamic daily charts on-demand to visualize the moon's altitude throughout the day, along with a top-down Sky Map plot that tracks the moon's azimuthal path across the horizon relative to the zenith.
+* **Instant Live Overview & 24h Playback**: Opens directly to the moon's current state—displaying illumination percentage, distance, horizon countdowns, and a 24-hour interactive timeline slider with animated playback.
+* **Installable PWA & Offline Support**: Installable on mobile and desktop home screens. After the first visit, a Service Worker caches the core calculator and charting library so calculations and daily graphs work completely offline.
+* **Interactive Map, GPS & Custom Locations**: Use one-tap browser geolocation ("My Location"), choose from a predefined list of major cities, or toggle the interactive world map (powered by Leaflet) to pick any exact coordinate. Map assets are lazy-loaded only when requested to save bandwidth.
+* **Automatic Timezones & DST Handling**: Dynamically resolves the timezone for any custom map coordinate using `tz-lookup`, accurately handling 23-hour and 25-hour Daylight Saving Time transition days.
+* **Elevation Support**: Input your elevation above sea level (under *Advanced*) to adjust the visible horizon, calculating precise moonrise and moonset times for mountainous or elevated observer locations.
+* **Daily Charts & Sky Map**: Lazy-loads Chart.js on demand to visualize the moon's daily altitude (complete with automatic nighttime shading) alongside a top-down Sky Map tracking its azimuthal path relative to the zenith.
 * **High-Accuracy Astronomical Data**: Calculates the moon's altitude and azimuth using a robust orbital model that includes major perturbations (Evection, Variation).
 * **Atmospheric & Optical Corrections**: Automatically adjusts for lunar parallax and atmospheric refraction to provide precise horizon-crossing times.
 * **Geometric Moon Phases**: Generates an SVG graphic representing the moon phase calculated directly from real-time Sun-Moon geometric elongation.
-* **Multi-Language & Hemisphere Support**: Full localization in English, Hebrew, and Arabic, featuring automatic RTL/LTR layout switching and dynamic phase orientation for the Southern Hemisphere.
+* **Multi-Language & Hemisphere Support**: Full localization in English, Hebrew, and Arabic with automatic browser language detection, persistent preference saving, RTL/LTR layout switching, and Southern Hemisphere phase orientation.
 
 ## 🚀 Getting Started
 
-Zero build process—simply download and open `index.html` in any modern web browser to run the application locally. Note: An active internet connection is required to load the Leaflet map and Chart.js libraries dynamically.
+Zero build process—simply open `index.html` in any modern web browser to run the core calculator locally, or serve the folder over HTTP/HTTPS (such as GitHub Pages) to enable PWA installation and Service Worker offline caching. Note: An internet connection is required on first use to load optional CDN libraries (Chart.js, Leaflet, `tz-lookup`) and live Esri map tiles.
 
 ## 📖 The Story Behind It
 
@@ -65,14 +67,14 @@ Instead of estimating the phase using an average 29.53-day cycle, the applicatio
 
 While this tool offers excellent accuracy for general astronomy and planning, keep the following in mind:
 
-1. **Truncated Model:** The algorithm includes the largest perturbation terms (Evection, Variation) but omits dozens of minor terms found in the full ELP2000 or full Meeus models. Altitude/Azimuth accuracy is generally within ~0.2°, which is sufficient for most uses but not for strict scientific ephemerides.
-2. **Phase Visuals:** The moon phase graphic uses a simplified SVG scaling transformation (and flips horizontally for the Southern Hemisphere) rather than a physically precise terminator line projection.
+1. **Truncated Model:** The algorithm includes the largest perturbation terms (Evection, Variation) but omits dozens of minor terms found in the full ELP2000 or full Meeus models. Altitude/Azimuth accuracy is generally within ~$0.2^\circ$, which is sufficient for most uses but not for strict scientific ephemerides.
+2. **Phase Visuals:** The moon phase graphic uses an elliptical SVG arc projection (and flips horizontally for the Southern Hemisphere) rather than a 3D topocentric libration and position-angle rendering.
 
 ## 📄 License & Credits
 
 * **Project License**: [MIT License](LICENSE) (Open for anyone to use and modify).
 * **Astronomical Calculations**: Core celestial elements are derived from [SunCalc v1.x](https://github.com/mourner/suncalc) (Copyright (c) 2014, Vladimir Agafonkin, BSD-2-Clause License), which is based on Jean Meeus' *Astronomical Algorithms*. This project extends those core elements with larger perturbation terms, optical corrections, and sun-based geometric phases for enhanced precision.
-* **Map & Timezones**: Interactive mapping provided by Leaflet and dark tiles by Esri. Offline coordinate-to-timezone resolution provided by `tz-lookup`.
+* **Map & Timezones**: Interactive mapping provided by Leaflet and dark tiles by Esri. Coordinate-to-timezone resolution provided by `tz-lookup`.
 * **Charts**: Graphing elements are powered by Chart.js.
 
 ## 👨‍💻 Author
