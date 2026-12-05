@@ -5,15 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">מחשבון מיקום הירח</title>
 
+    <!-- PWA & Mobile App Meta -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="theme-color" content="#0A1B3F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <!-- Open Graph / Social Preview -->
     <meta property="og:title" content="Moon Position Calculator">
     <meta property="og:description" content="Live Moon position, phase, illumination, and sky path by location and time.">
     <meta property="og:image" content="https://yonigr94.github.io/moon_loc_calc/og-image.png">
     <meta property="og:url" content="https://yonigr94.github.io/moon_loc_calc/">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#0A1B3F">
 
-    <!-- Heebo Font (Non-blocking swap) -->
+    <!-- Heebo Font (Non-blocking swap, falls back to system-ui offline) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -45,7 +52,6 @@
             min-height: 100vh;
         }
 
-        /* Interactive focus & states */
         button, select, input, summary {
             font-family: inherit;
             transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s ease;
@@ -90,7 +96,6 @@
             height: 100%;
         }
 
-        /* Bottom-sheet grab handle (mobile map-mode only) */
         .sheet-handle {
             display: none;
             width: 100%;
@@ -138,7 +143,6 @@
             box-shadow: 0 0 0 2px var(--banana-yellow), 0 0 14px 4px rgba(255, 225, 53, 0.6);
         }
 
-        /* Top Bar & Header */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -173,7 +177,6 @@
             color: var(--royal-blue);
         }
 
-        /* Hero Moon Card (Immediate Answer) */
         .hero-card {
             background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(10, 27, 63, 0.55) 100%);
             border: 1px solid rgba(255, 225, 53, 0.28);
@@ -295,14 +298,13 @@
             margin-top: 2px;
         }
 
-        /* Interactive 24h Slider + Play */
         .timeline-box {
             background-color: rgba(0, 0, 0, 0.22);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
             padding: 10px 12px;
             margin-bottom: 14px;
-            direction: ltr; /* Universal left-to-right timeline matching charts */
+            direction: ltr;
         }
 
         .timeline-controls {
@@ -379,7 +381,6 @@
             color: var(--grey-light);
         }
 
-        /* Controls / Inputs */
         .controls-card {
             background-color: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.07);
@@ -504,7 +505,6 @@
         #btn-close-map { display: none; }
         .app-container.map-mode #btn-close-map { display: inline-block; }
 
-        /* Advanced Collapsible Section */
         details.advanced-box {
             margin-top: 10px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -527,7 +527,6 @@
         details.advanced-box[open] summary .chevron-icon { transform: rotate(180deg); }
         .advanced-content { margin-top: 8px; }
 
-        /* Rise / Set Row */
         .rise-set-row {
             display: flex;
             justify-content: space-around;
@@ -545,7 +544,6 @@
             margin-bottom: 2px;
         }
 
-        /* Rotating SVG Chevron & Charts Toggle */
         .chevron-icon {
             width: 16px;
             height: 16px;
@@ -599,7 +597,6 @@
         .credit-footer a { color: var(--banana-light); text-decoration: none; }
         .credit-footer a:hover { text-decoration: underline; opacity: 1; }
 
-        /* Mobile Bottom Sheet for Map Mode */
         @media (max-width: 900px) {
             .app-container.map-mode {
                 height: auto;
@@ -668,7 +665,6 @@
             </select>
         </div>
 
-        <!-- תשובה מיידית: הירח כגיבור -->
         <section class="hero-card" id="result" aria-live="polite">
             <div class="horizon-badge-row">
                 <div id="res-status" class="horizon-status status-up">
@@ -683,7 +679,6 @@
                     <svg id="moon-svg" viewBox="0 0 100 100" role="img" aria-labelledby="res-phase-text">
                         <circle cx="50" cy="50" r="49" fill="#1C2B4B" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
                         <path id="moon-lit-path" fill="#FFE135" d="" />
-                        <!-- טקסטורת מכתשים עדינה -->
                         <circle cx="35" cy="34" r="7" fill="rgba(10,27,63,0.09)" />
                         <circle cx="62" cy="28" r="5" fill="rgba(10,27,63,0.08)" />
                         <circle cx="58" cy="64" r="9" fill="rgba(10,27,63,0.09)" />
@@ -715,7 +710,6 @@
             </div>
         </section>
 
-        <!-- סליידר שעות אינטראקטיבי + Play -->
         <div class="timeline-box">
             <div class="timeline-controls">
                 <button type="button" class="btn-play" id="btn-play" onclick="togglePlay()" aria-label="Play 24h">
@@ -735,7 +729,6 @@
             </div>
         </div>
 
-        <!-- בקרי זמן ומיקום (ללא כפתור "חשב") -->
         <form id="moonForm" class="controls-card" onsubmit="event.preventDefault()">
             <div class="date-time-grid">
                 <div>
@@ -781,13 +774,11 @@
             </details>
         </form>
 
-        <!-- זריחה ושקיעה -->
         <div class="rise-set-row">
             <div id="box-rise"><span class="lbl" id="lbl-rise">זריחה</span><div id="res-rise"></div></div>
             <div id="box-set"><span class="lbl" id="lbl-set">שקיעה</span><div id="res-set"></div></div>
         </div>
 
-        <!-- לחצן ואזור הגרפים (Lazy-loaded Chart.js) -->
         <button type="button" class="charts-toggle" id="btn-toggle-charts" aria-expanded="false" onclick="toggleCharts()">
             <span id="lbl-toggle-charts">הצג גרפים יומיים</span>
             <svg class="chevron-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -811,7 +802,6 @@
 </div>
 
 <script>
-    // --- נתוני מדינות וערים מובנים ---
     const countriesData = {
         IL: { he: "ישראל", en: "Israel", ar: "إسرائيل" },
         SA: { he: "ערב הסעודית", en: "Saudi Arabia", ar: "السعودية" },
@@ -889,7 +879,6 @@
     let mapInstance = null;
     let marker = null;
 
-    // מצב היממה והסליידר
     let currentDayStartMs = null;
     let currentDayEndMs = null;
     let currentTargetMs = null;
@@ -897,7 +886,6 @@
     let playRafId = null;
     let lastPlayTick = 0;
 
-    // מצב הגרפים
     let chartLibPromise = null;
     let chartsVisible = false;
     let altChartInstance = null;
@@ -1233,7 +1221,6 @@
         calculateMoon();
     }
 
-    // --- אלגוריתמים אסטרונומיים ---
     const PI = Math.PI, rad = PI / 180, deg = 180 / PI, e = rad * 23.4397;
     function toDays(d) { return d / 86400000 - 10957.5; }
     function rightAscension(l, b) { return Math.atan2(Math.sin(l) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(l)); }
@@ -1343,7 +1330,6 @@
         return Math.max(1, Math.round((t - fromMs) / 86400000));
     }
 
-    // תיקון הבאג במחצית המתמעטת (phase > 0.5) + תצוגת אחוז הארה
     function drawMoonPhaseVisual(phase, lat) {
         const pDict = i18n[currentLang].phases;
         const text = phase < 0.03 || phase > 0.97 ? pDict.new
@@ -1373,7 +1359,6 @@
         );
     }
 
-    // --- פונקציות זמן ואזורי זמן (תומכות במעברי שעון קיץ/חורף) ---
     function getTimeZoneParts(utcMs, timeZone) {
         const parts = new Intl.DateTimeFormat('en-US', {
             timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
@@ -1426,7 +1411,6 @@
         calculateMoon(true);
     }
 
-    // --- סליידר יממה ואנימציית Play ---
     function syncDayBoundsAndSlider(dIn, targetMs) {
         const startMs = localDateTimeToUtcMs(dIn, '00:00', currentLoc.timeZone);
         const endMs = localDateTimeToUtcMs(addOneDayStr(dIn), '00:00', currentLoc.timeZone);
@@ -1492,7 +1476,6 @@
         playRafId = requestAnimationFrame(stepPlay);
     }
 
-    // --- טעינה עצלה (Lazy Loading) של Chart.js וציור הגרפים ---
     function loadChartLibrary() {
         if (window.Chart) return Promise.resolve();
         if (chartLibPromise) return chartLibPromise;
@@ -1541,12 +1524,10 @@
         if (!chartsVisible || !window.Chart || !altChartInstance || !azChartInstance || !currentTargetMs) return;
         const pos = getMoonPosition(currentTargetMs, currentLoc.lat, currentLoc.lng);
 
-        // מיקום חי על גרף הגובה
         const fracIndex = (currentTargetMs - currentDayStartMs) / (30 * 60000);
         altChartInstance.data.datasets[1].data = [{ x: fracIndex, y: pos.altitude }];
         altChartInstance.update('none');
 
-        // מיקום חי על מפת השמיים
         const azRad = pos.azimuth * rad;
         const r = (90 - pos.altitude) / 90;
         azChartInstance.data.datasets[1].data = [{
@@ -1574,7 +1555,6 @@
         const sunNightFlags = [];
         const azData = [];
 
-        // ריצה דינמית לאורך היממה האמיתית (מותאם ל-23/24/25 שעות במעבר שעון)
         let idx = 0;
         for (let t = currentDayStartMs; t < currentDayEndMs; t += 30 * 60000) {
             const timeStr = formatHhMm(t, currentLoc.timeZone);
@@ -1603,7 +1583,6 @@
 
         const dict = i18n[currentLang];
 
-        // פלאגין להצללת שעות הלילה והדגשת קו האופק בגרף הגובה
         const altBgPlugin = {
             id: 'altBackground',
             beforeDraw: (chart) => {
@@ -1611,7 +1590,6 @@
                 if (!chartArea) return;
                 ctx.save();
 
-                // הצללת לילה
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
                 const stepPx = sunNightFlags.length > 1 ? (x.getPixelForValue(1) - x.getPixelForValue(0)) : 0;
                 sunNightFlags.forEach((isNight, i) => {
@@ -1622,7 +1600,6 @@
                     ctx.fillRect(left, chartArea.top, right - left, chartArea.bottom - chartArea.top);
                 });
 
-                // הצללה מתחת לאופק + קו אופק מודגש
                 const zeroY = y.getPixelForValue(0);
                 if (zeroY >= chartArea.top && zeroY <= chartArea.bottom) {
                     ctx.fillStyle = 'rgba(160, 171, 192, 0.06)';
@@ -1706,7 +1683,6 @@
             plugins: [altBgPlugin]
         });
 
-        // מפת שמיים מעגלית
         if (azChartInstance) azChartInstance.destroy();
         const ctxAz = document.getElementById('azChart').getContext('2d');
 
@@ -1825,7 +1801,6 @@
         updateChartNowMarkers();
     }
 
-    // --- חישוב מרכזי ועדכון התצוגה ---
     function calculateMoon(preserveTargetMs = false) {
         const dIn = document.getElementById('date').value;
         const tIn = document.getElementById('time').value;
@@ -1849,7 +1824,6 @@
         const illumPct = ((1 - Math.cos(2 * PI * phase)) / 2) * 100;
         const times = getMoonRiseSet(currentDayStartMs, currentDayEndMs, currentLoc.lat, currentLoc.lng, elevation);
 
-        // גובה, אזימוט, מרחק והארה
         document.getElementById('res-altitude').innerText = `${pos.altitude.toFixed(1)}°`;
         document.getElementById('res-alt-hint').innerText = pos.altitude >= times.h0 ? dict.aboveHorizShort : dict.belowHorizShort;
         document.getElementById('res-azimuth').innerText = `${pos.azimuth.toFixed(1)}°`;
@@ -1861,7 +1835,6 @@
 
         drawMoonPhaseVisual(phase, currentLoc.lat);
 
-        // סטטוס אופק + ספירה לאחור לזריחה/שקיעה ולירח מלא
         const isUp = pos.altitude >= times.h0;
         const statWrap = document.getElementById('res-status');
         document.getElementById('res-status-text').innerText = isUp ? dict.moonUp : dict.moonDown;
@@ -1880,7 +1853,6 @@
         const daysToFull = getDaysToFullMoon(currentTargetMs);
         document.getElementById('res-full-countdown').innerText = daysToFull === 0 ? dict.fullToday : dict.fullInDays(daysToFull);
 
-        // זריחות ושקיעות ביממה הנבחרת
         const fmtEvent = (t) => {
             const timeStr = formatHhMm(t, currentLoc.timeZone);
             const az = getMoonPosition(t, currentLoc.lat, currentLoc.lng).azimuth.toFixed(1);
@@ -1897,7 +1869,6 @@
         if (chartsVisible) drawCharts();
     }
 
-    // מאזינים לעדכון חי בכל שינוי
     window.addEventListener('DOMContentLoaded', () => {
         const initLang = detectInitialLanguage();
         document.getElementById('lang-selector').value = initLang;
@@ -1914,6 +1885,13 @@
             onSliderInput();
         });
     });
+
+    // רישום ה-Service Worker לעבודה אופליין והתקנה כ-PWA
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
 </script>
 </body>
 </html>
